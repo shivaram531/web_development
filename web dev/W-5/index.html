@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop - Emoji Cart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1f1f1f;
+      color: #fff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    #cart-toggle {
+      background: #fff;
+      color: #1f1f1f;
+      padding: 10px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    #cart-toggle:hover {
+      background: #3498db;
+      color: #fff;
+    }
+
+    main {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .products {
+      flex: 3;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      padding: 30px;
+    }
+
+    .product-card {
+      background: #1e1e2f;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .emoji {
+      font-size: 50px;
+      margin-bottom: 12px;
+    }
+
+    .product-card button {
+      margin-top: 10px;
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .product-card button:hover {
+      background: #2980b9;
+    }
+
+    .cart-sidebar {
+      flex: 1;
+      background: #2c3e50;
+      padding: 25px;
+      border-left: 2px solid #444;
+      max-width: 320px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+
+    .cart-sidebar h2 {
+      margin-bottom: 20px;
+      color: #ecf0f1;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #555;
+      color: #ecf0f1;
+    }
+
+    .cart-item span {
+      font-size: 14px;
+    }
+
+    .remove {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quantity-controls button {
+      background: #555;
+      color: white;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #orderBtn {
+      margin-top: 20px;
+      padding: 12px 22px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s;
+    }
+
+    #orderBtn:hover {
+      background: #1e8449;
+    }
+
+    #orderMessage {
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    #grandTotal {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #ecf0f1;
+    }
+
+    @media screen and (max-width: 768px) {
+      main {
+        flex-direction: column;
+      }
+      .cart-sidebar {
+        max-width: 100%;
+        border-left: none;
+        border-top: 2px solid #444;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛍️ MyShop</h1>
+    <div id="cart-toggle">🛒 <span id="cart-count">0</span></div>
+  </header>
+
+  <main>
+    <div id="productList" class="products"></div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+      <h2>Your Cart</h2>
+      <div id="cartItems"></div>
+      <h3 id="grandTotal">Total: ₹0</h3>
+      <button id="orderBtn">Order Now</button>
+      <p id="orderMessage"></p>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const products = [
+        { id: 1, name: "🍔 Burger", price: 149 },
+        { id: 2, name: "🥤 Cold Drink", price: 49 },
+        { id: 3, name: "🍕 Pizza", price: 199 },
+        { id: 4, name: "🎧 Headphones", price: 999 },
+        { id: 5, name: "👟 Sneakers", price: 2499 },
+        { id: 6, name: "🎒 Backpack", price: 1399 },
+        { id: 7, name: "⌚ Smartwatch", price: 2899 },
+        { id: 8, name: "📱 Mobile", price: 10999 },
+        { id: 9, name: "🖥️ Monitor", price: 6999 },
+        { id: 10, name: "🎮 Gamepad", price: 1499 }
+      ];
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || {};
+      const productList = document.getElementById("productList");
+      const cartItems = document.getElementById("cartItems");
+      const grandTotal = document.getElementById("grandTotal");
+      const cartCount = document.getElementById("cart-count");
+      const orderBtn = document.getElementById("orderBtn");
+      const orderMessage = document.getElementById("orderMessage");
+
+      products.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="emoji">${product.name.split(' ')[0]}</div>
+          <h3>${product.name}</h3>
+          <p>₹${product.price}</p>
+          <button onclick="addToCart(${product.id})">Add to Cart</button>
+        `;
+        productList.appendChild(card);
+      });
+
+      window.addToCart = function (id) {
+        const product = products.find(p => p.id === id);
+        if (cart[id]) {
+          cart[id].qty += 1;
+        } else {
+          cart[id] = { ...product, qty: 1 };
+        }
+        updateCart();
+      };
+
+      window.removeItem = function (id) {
+        delete cart[id];
+        updateCart();
+      };
+
+      window.updateQty = function (id, delta) {
+        if (cart[id]) {
+          cart[id].qty += delta;
+          if (cart[id].qty <= 0) {
+            delete cart[id];
+          }
+          updateCart();
+        }
+      }
+
+      function updateCart() {
+        cartItems.innerHTML = "";
+        let total = 0;
+        let itemCount = 0;
+
+        Object.values(cart).forEach(item => {
+          total += item.qty * item.price;
+          itemCount += item.qty;
+
+          const div = document.createElement("div");
+          div.className = "cart-item";
+          div.innerHTML = `
+            <span>${item.name}</span>
+            <div class="quantity-controls">
+              <button onclick="updateQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button onclick="updateQty(${item.id}, 1)">+</button>
+            </div>
+            <span>₹${item.qty * item.price}</span>
+            <button class="remove" onclick="removeItem(${item.id})">X</button>
+          `;
+          cartItems.appendChild(div);
+        });
+
+        cartCount.innerText = itemCount;
+        grandTotal.innerText = `Total: ₹${total}`;
+        localStorage.setItem('cart', JSON.stringify(cart));
+      }
+
+      orderBtn.addEventListener("click", () => {
+        if (Object.keys(cart).length === 0) {
+          orderMessage.style.color = "#e74c3c";
+          orderMessage.innerText = "❌ Your cart is empty. Please add items.";
+        } else {
+          orderMessage.style.color = "#2ecc71";
+          orderMessage.innerText = "✅ Order Confirmed. Thank you for shopping!";
+          setTimeout(() => {
+            cart = {};
+            updateCart();
+            localStorage.removeItem('cart');
+          }, 1200);
+        }
+      });
+
+      updateCart();
+    });
+  </script>
+</body>
+</html>

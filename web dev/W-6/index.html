@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shiva's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      color: #00e6e6;
+    }
+
+    header p {
+      font-size: 1.2em;
+      color: #cccccc;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .project {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-8px);
+    }
+
+    .project h2 {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+      color: #00ffe7;
+    }
+
+    .project p {
+      font-size: 1em;
+      margin-bottom: 15px;
+      color: #ddd;
+    }
+
+    .project a {
+      text-decoration: none;
+      color: #111;
+      background: #00ffe7;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.3s;
+      display: inline-block;
+    }
+
+    .project a:hover {
+      background: #00bfa5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>✨ SHIVA RAM KUMAR VEERAMALLA</h1>
+    <p>Front-End Developer | Web Projects Showcase</p>
+  </header>
+
+  <main>
+    <section class="project">
+      <h2>💱 Currency Converter</h2>
+      <p>Converts between currencies using live exchange rates.</p>
+      <a href="C:\Users\shiva\OneDrive\Desktop\internship\web dev\W-1\index.html">Live Demo</a>
+    </section> 
+
+    <section class="project">
+      <h2>✅ To-Do List</h2>
+      <p>Add, check off, and delete daily tasks easily.</p>
+      <a href="C:\Users\shiva\OneDrive\Desktop\internship\web dev\W-2\index.html">Live Demo</a>
+    </section>
+
+    <section class="project">
+      <h2>🌦️ Weather App</h2>
+      <p>Enter a city and view the current weather.</p>
+      <a href="C:\Users\shiva\OneDrive\Desktop\internship\web dev\W-3\index.html">Live Demo</a>
+    </section>
+
+    <section class="project">
+      <h2>🔐 Password Generator</h2>
+      <p>Generate random secure passwords of any length.</p>
+      <a href="C:\Users\shiva\OneDrive\Desktop\internship\web dev\W-4\index.html">Live Demo</a>
+    </section>
+
+    <section class="project">
+      <h2>🛒 Product Cart</h2>
+      <p>Add items to cart, view total, and place orders.</p>
+      <a href="C:\Users\shiva\OneDrive\Desktop\internship\web dev\W-5\index.html">Live Demo</a>
+    </section>
+  </main>
+</body>
+</html>
